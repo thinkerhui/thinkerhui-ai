@@ -1,0 +1,20 @@
+{
+  "name": "ai-partner",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && scp -r dist/* root@thinkerhui.top:/var/www/html/ai/"
+  },
+  "dependencies": {
+    "pinia": "^2.3.1",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "terser": "^5.46.0",
+    "vite": "^5.0.0"
+  }
+}

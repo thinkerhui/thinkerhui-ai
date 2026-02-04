@@ -1,0 +1,80 @@
+/* 全局主题变量 */
+:root {
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+  --accent: #f59e0b;
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 主题变体 */
+[data-theme="pink"] {
+  --primary: #ec4899;
+  --secondary: #f472b6;
+}
+
+[data-theme="green"] {
+  --primary: #10b981;
+  --secondary: #34d399;
+}
+
+[data-theme="blue"] {
+  --primary: #3b82f6;
+  --secondary: #60a5fa;
+}
+
+[data-theme="dark"] {
+  --primary: #1e293b;
+  --secondary: #334155;
+}
+
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a2e 50%, #16213e 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 通用工具类 */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+/* 按钮样式 */
+button {
+  font-family: inherit;
+}
+
+/* 输入框样式 */
+input, textarea {
+  font-family: inherit;
+}
