@@ -1,141 +1,56 @@
 <template>
   <HomeView>
-    <template #avatar-icon>🧠</template>
-    
-    <Card variant="gradient">
-      <h2>功能模块</h2>
-      <p style="color: var(--text-muted, #94a3b8); margin: 10px 0;">
-        选择你想要的功能，开始我们的对话
-      </p>
-    </Card>
-
-    <div class="feature-grid">
-      <Card 
-        v-for="feature in features" 
-        :key="feature.id"
-        class="feature-card"
-        @click="handleFeatureClick(feature)"
-      >
-        <span class="feature-icon">{{ feature.icon }}</span>
-        <h3>{{ feature.name }}</h3>
-        <p>{{ feature.desc }}</p>
-      </Card>
-    </div>
-
-    <Card class="quick-actions">
-      <h3>快捷操作</h3>
-      <div class="actions-grid">
-        <button 
-          v-for="action in quickActions" 
-          :key="action.id"
-          class="action-btn"
-          @click="action.handler"
-        >
-          {{ action.icon }} {{ action.name }}
-        </button>
-      </div>
-    </Card>
-
-    <template #footer>
-      <ThemeSwitcher />
-      <p class="version">AI Partner v1.0.0</p>
+    <template #avatar-icon>
+      <el-icon :size="60"><Monitor /></el-icon>
     </template>
+
+    <el-config-provider :locale="locale">
+      <!-- HomeView 内容由 HomeView.vue 自行处理 -->
+    </el-config-provider>
   </HomeView>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 import HomeView from './views/HomeView.vue'
-import Card from './components/common/Card.vue'
-import ThemeSwitcher from './components/theme/ThemeSwitcher.vue'
+import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 
-const features = ref([
-  { id: 'chat', name: '智能对话', desc: '基于 AI 的自然语言对话', icon: '💬' },
-  { id: 'theme', name: '主题换色', desc: '个性化界面颜色', icon: '🎨' },
-  { id: 'schedule', name: '日程管理', desc: '智能提醒与规划', icon: '📅' },
-  { id: 'notes', name: '语音笔记', desc: '语音转文字记录', icon: '🎙️' }
-])
-
-const quickActions = ref([
-  { id: 'settings', name: '设置', icon: '⚙️', handler: () => console.log('设置') },
-  { id: 'help', name: '帮助', icon: '❓', handler: () => console.log('帮助') }
-])
-
-function handleFeatureClick(feature) {
-  console.log('点击功能:', feature.name)
-}
+const locale = ref(zhCn)
 </script>
 
-<style scoped>
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin-top: 20px;
+<style>
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.feature-card {
-  cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s;
-  text-align: center;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-primary, #0f172a);
+  color: var(--text-primary, #f1f5f9);
 }
 
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+/* Element Plus 深色主题适配 */
+.el-card {
+  --el-card-bg-color: #1e293b;
+  --el-card-border-color: #334155;
 }
 
-.feature-icon {
-  font-size: 2.5rem;
-  display: block;
-  margin-bottom: 10px;
+.el-button--primary {
+  --el-button-bg-color: #6366f1;
+  --el-button-border-color: #6366f1;
 }
 
-.feature-card h3 {
-  font-size: 1rem;
-  margin-bottom: 5px;
+.el-avatar {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
 }
 
-.feature-card p {
-  font-size: 0.8rem;
-  color: var(--text-muted, #94a3b8);
-}
-
-.quick-actions {
-  margin-top: 20px;
-}
-
-.quick-actions h3 {
-  margin-bottom: 15px;
-}
-
-.actions-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.action-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  border: none;
-  border-radius: 12px;
-  background: rgba(99, 102, 241, 0.2);
-  color: white;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.action-btn:hover {
-  background: rgba(99, 102, 241, 0.4);
-}
-
-.version {
-  margin-top: 30px;
-  font-size: 0.8rem;
-  color: var(--text-muted, #94a3b8);
+/* 平滑过渡 */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 </style>

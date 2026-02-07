@@ -9,6 +9,10 @@
     "deploy": "npm run build && scp -r dist/* root@thinkerhui.top:/var/www/html/ai/"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@iconify-json/ep": "^1.2.4",
+    "@iconify/vue": "^5.0.0",
+    "element-plus": "^2.13.2",
     "pinia": "^2.3.1",
     "vue": "^3.4.0"
   },

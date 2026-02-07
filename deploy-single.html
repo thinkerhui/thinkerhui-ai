@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 数字伙伴 - 主题版</title>
+  <style>
+    :root { --primary: #6366f1; --secondary: #8b5cf6; --accent: #f59e0b; --bg-dark: #0f172a; --bg-card: #1e293b; --text: #f1f5f9; }
+    [data-theme="pink"] { --primary: #ec4899; --secondary: #f472b6; }
+    [data-theme="green"] { --primary: #10b981; --secondary: #34d399; }
+    [data-theme="blue"] { --primary: #3b82f6; --secondary: #60a5fa; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, sans-serif; background: linear-gradient(135deg, var(--bg-dark), #1a1a2e); color: var(--text); min-height: 100vh; }
+    .container { max-width: 480px; margin: 0 auto; padding: 20px; padding-bottom: 100px; }
+    .header { text-align: center; padding: 30px 0; }
+    .avatar { width: 120px; height: 120px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 50px; margin: 0 auto 20px; box-shadow: 0 10px 40px rgba(99,102,241,0.4); animation: pulse 2s infinite; }
+    .status { position: absolute; bottom: 5px; right: 5px; width: 20px; height: 20px; background: #22c55e; border-radius: 50%; border: 3px solid var(--bg-dark); }
+    .avatar-wrap { position: relative; width: 120px; height: 120px; margin: 0 auto; }
+    .greeting { font-size: 1.5rem; font-weight: 600; margin-bottom: 8px; }
+    .subtitle { color: #94a3b8; font-size: 0.9rem; }
+    .card { background: rgba(30,41,59,0.8); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px; margin-top: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; margin-top: 20px; }
+    .feature { text-align: center; cursor: pointer; transition: transform 0.3s; }
+    .feature:hover { transform: translateY(-5px); }
+    .feature span { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+    .feature h3 { font-size: 1rem; margin-bottom: 5px; }
+    .feature p { font-size: 0.8rem; color: #94a3b8; }
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px,1fr)); gap: 10px; margin-top: 15px; }
+    .theme-btn { display: flex; align-items: center; gap: 8px; padding: 10px; border: 2px solid transparent; border-radius: 12px; background: rgba(30,41,59,0.8); color: white; cursor: pointer; }
+    .theme-btn.active { border-color: var(--primary); background: rgba(99,102,241,0.2); }
+    .theme-dot { width: 16px; height: 16px; border-radius: 50%; }
+    @keyframes pulse { 0%,100%{box-shadow:0 10px 40px rgba(99,102,241,0.4)} 50%{box-shadow:0 10px 60px rgba(99,102,241,0.6)} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="avatar-wrap"><div class="avatar">🤖</div><div class="status"></div></div>
+      <h1 class="greeting" id="greeting">下午好!</h1>
+      <p class="subtitle">我是你的 AI 数字伙伴</p>
+    </header>
+    
+    <div class="card">
+      <h2>🎨 主题切换</h2>
+      <div class="theme-grid">
+        <button class="theme-btn active" onclick="setTheme('default')" style="--t:#6366f1"><div class="theme-dot" style="background:#6366f1"></div>默认紫</button>
+        <button class="theme-btn" onclick="setTheme('pink')" style="--t:#ec4899"><div class="theme-dot" style="background:#ec4899"></div>粉嫩</button>
+        <button class="theme-btn" onclick="setTheme('green')" style="--t:#10b981"><div class="theme-dot" style="background:#10b981"></div>清新绿</button>
+        <button class="theme-btn" onclick="setTheme('blue')" style="--t:#3b82f6"><div class="theme-dot" style="background:#3b82f6"></div>深海蓝</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card feature" onclick="alert('智能对话')"><span>💬</span><h3>智能对话</h3><p>基于 AI 的自然语言对话</p></div>
+      <div class="card feature" onclick="alert('主题换色')"><span>🎨</span><h3>主题换色</h3><p>个性化界面颜色</p></div>
+      <div class="card feature" onclick="alert('日程管理')"><span>📅</span><h3>日程管理</h3><p>智能提醒与规划</p></div>
+      <div class="card feature" onclick="alert('语音笔记')"><span>🎙️</span><h3>语音笔记</h3><p>语音转文字记录</p></div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>⚡ 快捷操作</h3>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px">
+        <button style="padding:12px;border:none;border-radius:12px;background:rgba(99,102,241,0.2);color:white;cursor:pointer">⚙️ 设置</button>
+        <button style="padding:12px;border:none;border-radius:12px;background:rgba(99,102,241,0.2);color:white;cursor:pointer">❓ 帮助</button>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:30px;color:#94a3b8;font-size:0.8rem">AI Partner v2.0</p>
+  </div>
+
+  <script>
+    const themes = { default: ['#6366f1','#8b5cf6'], pink: ['#ec4899','#f472b6'], green: ['#10b981','#34d399'], blue: ['#3b82f6','#60a5fa'] };
+    const h = new Date().getHours();
+    document.getElementById('greeting').textContent = (h<12?'早上好！':h<18?'下午好！':'晚上好！') + ' 我是你的 AI 数字伙伴';
+    
+    function setTheme(name) {
+      document.documentElement.setAttribute('data-theme', name);
+      document.documentElement.style.setProperty('--primary', themes[name][0]);
+      document.documentElement.style.setProperty('--secondary', themes[name][1]);
+      localStorage.setItem('ai-theme', name);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      event.target.closest('.theme-btn').classList.add('active');
+    }
+    const saved = localStorage.getItem('ai-theme');
+    if(saved && themes[saved]) {
+      document.documentElement.setAttribute('data-theme', saved);
+      document.documentElement.style.setProperty('--primary', themes[saved][0]);
+      document.documentElement.style.setProperty('--secondary', themes[saved][1]);
+    }
+  </script>
+</body>
+</html>

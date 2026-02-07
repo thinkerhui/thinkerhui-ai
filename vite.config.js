@@ -7,12 +7,12 @@ export default defineConfig({
     port: 3000,
     open: true
   },
-  base: '/ai/',
+  base: './',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
-    minify: 'terser'
+    minify: 'esbuild'
   },
   resolve: {
     alias: {
